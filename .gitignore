@@ -1,0 +1,11 @@
+# Gradle state and build outputs
+.gradle/
+build/
+
+# IDE and local files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# The bundled electronics-store-0.0.1-SNAPSHOT.jar is intentionally tracked.

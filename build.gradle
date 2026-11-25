@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.testautomation'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 6.x: align Jupiter and Platform via the official BOM.
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Keep the remaining starter dependencies unchanged to avoid unrelated
+    // API changes. Gson is only needed by the test sources.
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'org.assertj:assertj-core:3.26.3'
+    testImplementation 'org.mockito:mockito-core:5.14.2'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+
+    // Gradle system properties are not automatically passed to its test JVM.
+    // Forward the supported configuration overrides documented in README.md.
+    ['env', 'baseUri', 'test.productId'].each { propertyName ->
+        def value = System.getProperty(propertyName)
+        if (value != null && !value.isBlank()) {
+            systemProperty propertyName, value
+        }
+    }
+
+    testLogging {
+        events 'PASSED', 'FAILED', 'SKIPPED'
+    }
+}

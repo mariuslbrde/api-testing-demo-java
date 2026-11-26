@@ -1,4 +1,5 @@
 package com.testautomation.tests;
+// contient les scénarios de test exécutés par JUnit et leurs vérifications.
 
 import com.google.gson.Gson;
 import com.testautomation.config.Config;

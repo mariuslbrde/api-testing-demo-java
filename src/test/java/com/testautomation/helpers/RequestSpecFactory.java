@@ -1,4 +1,5 @@
 package com.testautomation.helpers;
+// prépare les réglages communs des requêtes Rest Assured, comme l’URL et le type de contenu.
 
 import com.testautomation.config.Config;
 import io.restassured.builder.RequestSpecBuilder;

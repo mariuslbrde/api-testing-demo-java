@@ -1,4 +1,5 @@
 package com.testautomation.pojos;
+// représente les données d’un produit et permet de convertir la réponse JSON en objet Java.
 
 import com.google.gson.annotations.SerializedName;
 

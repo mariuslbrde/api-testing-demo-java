@@ -1,4 +1,5 @@
 package com.testautomation.config;
+// charge la configuration, comme l’URL de l’API et l’identifiant du produit à tester.
 
 import java.io.IOException;
 import java.io.InputStream;

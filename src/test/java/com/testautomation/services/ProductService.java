@@ -1,4 +1,5 @@
 package com.testautomation.services;
+// regroupe les appels HTTP à l’API, par exemple récupérer un produit.
 
 import com.testautomation.helpers.RequestSpecFactory;
 import io.restassured.response.Response;

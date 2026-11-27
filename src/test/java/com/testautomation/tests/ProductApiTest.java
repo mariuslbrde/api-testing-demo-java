@@ -153,13 +153,13 @@ public class ProductApiTest {
         Response response = products.getInventory(productId());
         response.then().statusCode(200).contentType(ContentType.JSON);
 
-        int stock = response.jsonPath().getInt("stockQuantity");
+        int totalStock = response.jsonPath().getInt("totalStock");
         int reserved = response.jsonPath().getInt("reservedQuantity");
         int available = response.jsonPath().getInt("availableQuantity");
 
-        assertThat(stock).isGreaterThanOrEqualTo(0);
-        assertThat(reserved).isBetween(0, stock);
-        assertThat(available).isEqualTo(stock - reserved);
+        assertThat(totalStock).isGreaterThanOrEqualTo(0);
+        assertThat(reserved).isBetween(0, totalStock);
+        assertThat(available).isEqualTo(totalStock - reserved);
     }
 
     @Test
@@ -206,10 +206,9 @@ public class ProductApiTest {
     // Here are 3 cases of negative scenarios for the A4 part of the API tests.
     void get_unknown_product_returns_not_found() {
         Response response = products.getProduct("no-such-product");
-        response.then().statusCode(404);
 
-        assertThat(response.jsonPath().getString("code"))
-                .isEqualTo("PRODUCT_NOT_FOUND");
+        assertThat(response.statusCode()).isEqualTo(404);
+        assertThat(response.asString()).isBlank();
     }
 
     @Test

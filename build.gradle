@@ -12,6 +12,10 @@ java {
     }
 }
 
+allure {
+    version = '2.32.0'
+}
+
 repositories {
     mavenCentral()
 }

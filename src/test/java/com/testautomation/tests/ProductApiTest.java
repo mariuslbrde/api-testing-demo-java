@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.testautomation.config.Config;
+import com.testautomation.helpers.TestData;
 import com.testautomation.pojos.*;
 import com.testautomation.services.CartService;
 import com.testautomation.services.ProductService;
@@ -15,8 +16,6 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.Tag;
 import java.lang.reflect.Type;
 import java.util.List;
-import java.util.UUID;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag("api")
@@ -166,10 +165,11 @@ public class ProductApiTest {
     @Test
     // CRUD coverage with the Cart model
     void cart_item_can_be_created_read_updated_and_deleted() {
-        String userId = "api-test-" + UUID.randomUUID();
+        String userId = TestData.uniqueUserId("api-test");
         String productId = productWithAvailableStock(2);
 
-        Response created = carts.addItem(userId, new AddCartItemRequest(productId, 1));
+        Response created = carts.addItem(
+                userId, new AddCartItemRequest(productId, 1));
         created.then().statusCode(200).contentType(ContentType.JSON);
         assertThat(created.jsonPath().getBoolean("success")).isTrue();
 
@@ -184,7 +184,8 @@ public class ProductApiTest {
             assertThat(item.getQuantity()).isEqualTo(1);
         });
 
-        Response updated = carts.updateItem(userId, itemId, new QuantityRequest(2));
+        Response updated = carts.updateItem(
+                userId, itemId, new QuantityRequest(2));
         updated.then().statusCode(200);
         assertThat(updated.jsonPath().getInt("data.newQuantity")).isEqualTo(2);
 
@@ -215,7 +216,7 @@ public class ProductApiTest {
     @Test
     void adding_item_with_zero_quantity_returns_bad_request() {
         Response response = carts.addItem(
-                "api-test-" + UUID.randomUUID(),
+                TestData.uniqueUserId("api-test"),
                 new AddCartItemRequest(productId(), 0));
         response.then().statusCode(400);
 
@@ -226,7 +227,7 @@ public class ProductApiTest {
     @Test
     void updating_cart_for_unknown_user_returns_not_found() {
         Response response = carts.updateItem(
-                "unknown-user-" + UUID.randomUUID(),
+                TestData.uniqueUserId("unknown-user"),
                 "missing-item",
                 new QuantityRequest(1));
         response.then().statusCode(404);

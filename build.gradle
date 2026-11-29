@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'io.qameta.allure' version '4.3.0'
 }
 
 group = 'com.testautomation'
@@ -28,6 +29,8 @@ dependencies {
     testImplementation 'org.assertj:assertj-core:3.26.3'
     testImplementation 'org.mockito:mockito-core:5.14.2'
     testImplementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+    testImplementation 'io.qameta.allure:allure-junit-platform:2.35.6'
+    testImplementation 'io.qameta.allure:allure-rest-assured:2.35.6'
 }
 
 tasks.named('test', Test) {

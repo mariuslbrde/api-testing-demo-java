@@ -48,7 +48,7 @@ tasks.named('test', Test) {
 
     // Gradle system properties are not automatically passed to its test JVM.
     // Forward the supported configuration overrides documented in README.md.
-    ['env', 'baseUri', 'test.productId'].each { propertyName ->
+    ['env', 'baseUri', 'test.productId', 'ui.headless'].each { propertyName ->
         def value = System.getProperty(propertyName)
         if (value != null && !value.isBlank()) {
             systemProperty propertyName, value

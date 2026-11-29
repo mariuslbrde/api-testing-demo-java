@@ -139,15 +139,3 @@ No global Gradle installation is needed. For maintainers wishing to refresh the 
 ./gradlew wrapper --gradle-version=9.9.0
 ./gradlew wrapper
 ```
-### Marius Laborde PROJECT
-In the docs folder, there are every md files that represents the work based on the different parts of the project : 
-
-- Core setup, Gradle, JUnit & configuration 
-- API testing and API end-to-end flows 
-- UI testing, Page Objects & end-to-end flows 
-- Framework design and configuration 
-- Code quality, structure and readability 
-- CI / Jenkins Git usage 
-- Reporting and logging 
-- README and documentation 
-- AI-assisted development and prompting 
